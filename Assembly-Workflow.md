@@ -4,6 +4,10 @@
 
 ### Description:
 
+The assembly workflow leverages the BV-BRC CLI and custom scripts to automate converting reads into complete genome assemblies. This workflow removes the need to download dependencies, manage files/workspaces, or interact with the program beyond giving initial inputs.
+
+To read more about BV-BRC's assembly tool go to [their documentation](https://www.bv-brc.org/docs/tutorial/genome_assembly/assembly.html)
+
 ### Inputs:
 
 - BV-BRC Username (string)
@@ -62,7 +66,8 @@ This task:
 
 1. Compresses assembly file with Gzip
 
-### Docker: 
+### Docker:
+
 [andrewrlapointe/bvbrc](https://hub.docker.com/repository/docker/andrewrlapointe/bvbrc/general)
 
 ### Files Produced:
