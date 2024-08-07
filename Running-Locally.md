@@ -14,6 +14,7 @@ These wdls utilize docker containers to run various tools without needing to ins
 Each workflow needs an input JSON file.
 
 To run a workflow use the command:
+
 `java -jar /path/to/cromwell-87.jar run --inputs /path/to/input.json /path/to/workflow.wdl`
 
 
