@@ -1,5 +1,3 @@
-# Assembly Workflow
-
 ## Workflow Wdl
 
 ### Description:
