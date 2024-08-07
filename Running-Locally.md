@@ -26,9 +26,7 @@ These wdls utilize docker containers to run various tools without needing to ins
 
    - `git clone https://github.com/JCVenterInstitute/CAMRA`
 
-<!-- TODO: Add json template files to repo -->
-
-2. Create input JSON file.
+2. Create input JSON file. (See workflow description section for templates)
 
 3. To run a workflow use the command:
 
