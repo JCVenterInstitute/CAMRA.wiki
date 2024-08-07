@@ -1,6 +1,6 @@
 # Running Locally
 ## Overview
-This pipeline is based on the workflow description language (wdl). This language allows for easy management of workflow inputs, tasks, and outputs.
+The CAMRA pipeline is based on the workflow description language (wdl). This language allows for easy management of workflow inputs, tasks, and outputs.
 These wdls utilize docker containers to run various tools without needing to install them directly.
 
 <div align="center">
