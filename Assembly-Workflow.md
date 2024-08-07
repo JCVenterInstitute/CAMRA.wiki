@@ -4,7 +4,7 @@
 
 ### Description:
 
-The assembly workflow leverages the BV-BRC CLI and custom scripts to automate converting reads into complete genome assemblies. This workflow removes the need to download dependencies, manage files/workspaces, or interact with the program beyond giving initial inputs.
+The assembly workflow leverages the BV-BRC CLI and custom scripts to automate converting reads into complete genome assemblies. This workflow removes the need to manage BV-BRC files/workspaces, or interact with the program beyond giving initial inputs.
 
 To read more about BV-BRC's assembly tool go to [their documentation](https://www.bv-brc.org/docs/tutorial/genome_assembly/assembly.html)
 
