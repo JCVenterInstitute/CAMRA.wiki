@@ -30,52 +30,46 @@ Description Text
 
 ### Output:
 
-<div style="display: inline-block; width: 100%;">
-    <ul style="width: 50%; float: left;">
-        <li>Quast Report (File)</li>
-        <li>Largest Contig Value (Int)</li>
-        <li>Total Length Value (Int)</li>
-        <li>N50 Value (Int)</li>
-        <li>N90 Value (Int)</li>
-        <li>L50 Value (Int)</li>
-        <li>L90 Value (Int)</li>
-        <li>Mash Ani (String)</li>
-        <li>Mash Genus (String)</li>
-        <li>Mash Species (String)</li>
-        <li>Mash Subspecies (String)</li>
-        <li>Mash Taxaid (String)</li>
-        <li>Checkm Output (File)</li>
-        <li>Checkm Markerlineage (String)</li>
-        <li>Checkm Completeness (String)</li>
-        <li>Checkm Contamination (String)</li>
-        <li>Checkm Heterogeneity (String)</li>
-        <li>Merqury Qv (String)</li>
-        <li>Merqury Comp (String)</li>
-        <li>Merqury Qv File (File)</li>
-    </ul>
-    <ul>
-        <li>Merqury Completeness File (File)</li>
-        <li>Merqury Version (String)</li>
-        <li>Mlst Scheme (String)</li>
-        <li>Mlst Seqtype (String)</li>
-        <li>Mlst Alleles (String)</li>
-        <li>FastQC R1 Html (File)</li>
-        <li>FastQC R2 Html (File)</li>
-        <li>FastQC R1 Pass Warn Fail (String)</li>
-        <li>FastQC R2 Pass Warn Fail (String)</li>
-        <li>FastQC R1 Total Sequences (String)</li>
-        <li>FastQC R1 Total Bases (String)</li>
-        <li>FastQC R1 Poor Quality (String)</li>
-        <li>FastQC R1 Sequence Length (String)</li>
-        <li>FastQC R1 Gc Content (String)</li>
-        <li>FastQC R2 Total Sequences (String)</li>
-        <li>FastQC R2 Total Bases (String)</li>
-        <li>FastQC R2 Poor Quality (String)</li>
-        <li>FastQC R2 Sequence Length (String)</li>
-        <li>FastQC R2 Gc Content (String)</li>
-        <li>FastQC Version (String)</li>
-    </ul>
-</div>
+- Quast Report (File)
+- Largest Contig Value (Int)
+- Total Length Value (Int)
+- N50 Value (Int)
+- N90 Value (Int)
+- L50 Value (Int)
+- L90 Value (Int)
+- Mash Ani (String)
+- Mash Genus (String)
+- Mash Species (String)
+- Mash Subspecies (String)
+- Mash Taxaid (String)
+- Checkm Output (File)
+- Checkm Markerlineage (String)
+- Checkm Completeness (String)
+- Checkm Contamination (String)
+- Checkm Heterogeneity (String)
+- Merqury Qv (String)
+- Merqury Comp (String)
+- Merqury Qv File (File)
+- Merqury Completeness File (File)
+- Merqury Version (String)
+- Mlst Scheme (String)
+- Mlst Seqtype (String)
+- Mlst Alleles (String)
+- FastQC R1 Html (File)
+- FastQC R2 Html (File)
+- FastQC R1 Pass Warn Fail (String)
+- FastQC R2 Pass Warn Fail (String)
+- FastQC R1 Total Sequences (String)
+- FastQC R1 Total Bases (String)
+- FastQC R1 Poor Quality (String)
+- FastQC R1 Sequence Length (String)
+- FastQC R1 Gc Content (String)
+- FastQC R2 Total Sequences (String)
+- FastQC R2 Total Bases (String)
+- FastQC R2 Poor Quality (String)
+- FastQC R2 Sequence Length (String)
+- FastQC R2 Gc Content (String)
+- FastQC Version (String)
 
 ## Task Wdls
 
