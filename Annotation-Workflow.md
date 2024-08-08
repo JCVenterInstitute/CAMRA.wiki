@@ -65,6 +65,8 @@ This task:
 - bvbrc_cga_output/GenomeReport.html
 - bvbrc_cga_output/annotation.xls
 
+---
+
 ### Plasmidfinder Task Wdl
 
 #### Description:
