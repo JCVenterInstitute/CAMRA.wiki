@@ -48,15 +48,17 @@ To read more about BV-BRC's assembly tool go to [their documentation](https://ww
 - Contigs Above Threshold (integer)
 - Contigs Below Threshold (integer)
 
-## BV-BRC Task Wdl
+## Task Wdls
 
-### Description:
+### BV-BRC Task Wdl
+
+#### Description:
 
 This task:
 
 1. Logs into BV-BRC
 
-1. Submits assembly job, waits for completion
+1. Submits [assembly job](https://www.bv-brc.org/docs/cli_tutorial/command_list/p3-submit-genome-assembly.html), waits for completion
 
 1. Copies output from BV-BRC to wdl
 
@@ -64,11 +66,11 @@ This task:
 
 1. Compresses assembly file with Gzip
 
-### Docker:
+#### Docker:
 
 [andrewrlapointe/bvbrc](https://hub.docker.com/repository/docker/andrewrlapointe/bvbrc/general)
 
-### Files Produced:
+#### Files Produced:
 
 - <sample_name>\_assembly_graph.plot.svg
 - <sample_name>\_AssemblyReport.html
