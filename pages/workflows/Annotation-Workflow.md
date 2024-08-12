@@ -43,34 +43,6 @@ Describes structure of a genome assembly by marking locations of genes.
 
 ## Task Wdls
 
-### BV-BRC Task Wdl
+- [[BV-BRC-Annotation-Task]]
 
-#### Description:
-
-This task:
-
-1. Logs into BV-BRC
-
-1. Submits [complete genome analysis](https://www.bv-brc.org/docs/cli_tutorial/command_list/p3-submit-CGA.html) job to BV-BRC, waits for completion
-
-1. Copies output from BV-BRC to wdl
-
-#### Docker:
-
-[andrewrlapointe/bvbrc](https://hub.docker.com/repository/docker/andrewrlapointe/bvbrc/general)
-
-#### Files Produced:
-
-- bvbrc_cga_output/FullGenomeReport.html
-- bvbrc_cga_output/GenomeReport.html
-- bvbrc_cga_output/annotation.xls
-
----
-
-### Plasmidfinder Task Wdl
-
-#### Description:
-
-#### Docker:
-
-#### Files Produced:
+- Plasmidfinder Task

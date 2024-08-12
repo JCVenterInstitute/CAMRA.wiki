@@ -1,15 +1,12 @@
-# [[Home]]
+- [[Home]]
 
-# FAQs
-
-# Running The Pipeline
+- FAQs
 
 - [[Running-Locally]]
+- Terra
 
-# Workflow Descriptions
+- [[Assembly-Workflow]]
 
-## [[Assembly-Workflow]]
+- [[Annotation-Workflow]]
 
-## [[Annotation-Workflow]]
-
-## [[Quality-Control-Workflow]]
+- [[Quality-Control-Workflow]]
