@@ -73,10 +73,4 @@ Description Text
 
 ## Task Wdls
 
-### \_\_ Task Wdl
-
-#### Description:
-
-#### Docker:
-
-#### Files Produced:
+- [[MASH-Task]]
