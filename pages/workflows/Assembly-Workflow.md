@@ -50,4 +50,4 @@ To read more about BV-BRC's assembly tool go to [their documentation](https://ww
 
 ## Task Wdls
 
-- [[BV-BRC-Task]]
+- [[BV-BRC-Assembly-Task]]
