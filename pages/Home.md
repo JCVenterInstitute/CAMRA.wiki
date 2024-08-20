@@ -1,3 +1,7 @@
+<p align="center">
+  <img height="175" src="https://github.com/JCVenterInstitute/CAMRA/blob/main/Images/camra-blue-logo.png">
+</p>
+
 # Welcome to the CAMRA wiki!
 
 This wiki is currently being built.
