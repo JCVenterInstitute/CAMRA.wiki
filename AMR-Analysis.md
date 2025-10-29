@@ -9,25 +9,63 @@
 
 ## Table of Contents
 - [Introduction](#introduction)
-- [Prerequisites](#prerequisites)
 - [Usage](#usage)
-- [Docker Images](#docker-images)
-- [WDL Workflow](#wdl-workflow)
-- [Examples](#examples)
 - [License](#license)
 
 ## Introduction
 
 ### About the Examples
-This example shows both local and Terra based runs using the example sequence and additional information. The sequence is a <i> Escherichia coli </i> genome from cAMERah using the hAMRiniztion image built using the  Dockerfile in the [github](https://github.com/JCVenterInstitute/CAMRA/blob/main/Dockerfiles/HAMRONIZATION/hAMRonization.Dockerfile). It can also be pulled from [DockerHub](https://hub.docker.com/repository/docker/thclarke/harmonization)
+This example shows both local and Terra based runs using the example sequence and additional information. The sequence is a <i> Escherichia coli </i> genome from cAMERah derived from [NCBI](https://www.ncbi.nlm.nih.gov/biosample/SAMN45204645/). The local runs uses the hAMRiniztion image built using the Dockerfile in the [github](https://github.com/JCVenterInstitute/CAMRA/blob/main/Dockerfiles/HAMRONIZATION/hAMRonization.Dockerfile). It can also be pulled from [DockerHub](https://hub.docker.com/repository/docker/thclarke/harmonization)
+
+## Usage
 ### Terra.bio
+
+Below is the workflow to create and run the example data on Terra from signing up to running the complete AMR analysis. 
+
 #### Setup
+
+First, to run sign in or sign-up for terra
+![Signup](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-signup.png)
+
+Select Project and workspace:
+![Select](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-workspace-select.png)
+
+#### Upload data
+First upload the test assembly and then the metadata in table (see below):
+
+![Upload](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-upload-data.png)
+
+You can create a new table with the data (below):
+
+entity:test_id | Assembly | Organism | Genus | Species
+-- | -- | -- | -- | --
+SAMN45204645 | GCF_048590205.1_ASM4859020v1_genomic.fasta.gz | Escherichia coli | Escherichia | coli 
+
+#### Running hARMinizor
+
+The WDL from the [git](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Workflows/CAMRA_AMR_WF.wdl) is in dockstore. It can be found by searching WDLs for CAMRA and selecting CAMRA-AMR_Detection-WDL:
+
+![Dockstore-search](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-dockstore-search.png)
+
+You should then upload the WDL from dockstore to Terra:
+
+![Dockstore-search](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-dockstore-wdl.png)
+
+The WDL is then in Terra Workflows: 
+
+![Workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-workflows.png)
+
+It can be selected and run using the variables in the table:
+
+![Run_Wdl](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-run-wdl-variables.png)
+
+Multiple AMR programs will be run and then combined using the hARmonizer. The results are in the table and can be downloaded. These results can be compared to the final files in the git] including [HARMONIZED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/HARMONIZED_TERMS.tsv) and [CONSOLIDATED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/CONSOLIDATED_TERMS.tsv)
 
 ### Local Run 
 - uses [Docker](https://www.docker.com/products/docker-desktop/) as a container for the different AMR programs. Docker is required to run on
 - can use [Cromwell](https://github.com/broadinstitute/cromwell/releases/tag/91)  from the Broad Institute as a wrapper to run the hAMRinzator, and the 
 
-A description using exemple [input data]( ttps://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial) including a cAMRAh fasta assembly and a 
+A description using example [input data](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial) including a cAMRAh fasta assembly and a JSON file.
 
 #### Cromwell Run
 
@@ -43,7 +81,8 @@ Example using the full [AMR workflow](h)
 
 	B.  ARO database (https://card.mcmaster.ca/download/5/ontology-v4.0.1.tar.bz2)	
 	- aro.obo
- - Download the JSON and FASTA file 
+ - Download the [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and [FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) files from the git
+    - edit the JSON to add your BV-BRC username and password
  - Run Cromwell using the workflow from Git and the example json file
 
 > java -jar cromwell-90.jar run WORKFLOW.wdl -i harm-SAMN45204645.json
