@@ -15,25 +15,26 @@
 ## Introduction
 
 ### About the Examples
-This example shows both local and Terra based runs using the example sequence and additional information. The sequence is a <i> Escherichia coli </i> genome from cAMERah derived from [NCBI](https://www.ncbi.nlm.nih.gov/biosample/SAMN45204645/). The local runs uses the hAMRiniztion image built using the Dockerfile in the [github](https://github.com/JCVenterInstitute/CAMRA/blob/main/Dockerfiles/HAMRONIZATION/hAMRonization.Dockerfile). It can also be pulled from [DockerHub](https://hub.docker.com/repository/docker/thclarke/harmonization)
+This example shows both local and Terra based runs using the example sequence and additional information. The sequence is a <i> Escherichia coli </i> genome from CAMRA, located in [NCBI](https://www.ncbi.nlm.nih.gov/biosample/SAMN45204645/). The runs use the hAMRiniztion image built using the Dockerfile in the [github](https://github.com/JCVenterInstitute/CAMRA/blob/main/Dockerfiles/HAMRONIZATION/hAMRonization.Dockerfile). It can also be pulled from [DockerHub](https://hub.docker.com/repository/docker/thclarke/harmonization):
+
+"docker pull thclarke/harmonization:latest"
+
+HAMRinization can be run both on Terra, which means that there will be
 
 ## Usage
 ### Terra.bio
 
-Below is the workflow to create and run the example data on Terra from signing up to running the complete AMR analysis. 
+Below is the workflow to analyze the example data on Terra from loading the data and metadata to running the complete AMR analysis. 
 
 #### Setup
 
-First, to run sign in or sign-up for terra
+First, to run sign in or sign-up for terra, click on the bars in the top left, and then select the sign-in (red box)
 ![Signup](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-signup.png)
 
-Select Project and workspace:
-![Select](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-workspace-select.png)
+Select Project and workspace, and you are ready to upload the metadata and assembly information.
 
 #### Upload data
-First upload the test assembly and then the metadata in table (see below):
-
-![Upload](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-upload-data.png)
+First upload the test [assembly](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) and then the metadata in table (see below). Select t
 
 You can create a new table with the data (below):
 
@@ -41,21 +42,25 @@ entity:test_id | Assembly | Organism | Genus | Species
 -- | -- | -- | -- | --
 SAMN45204645 | GCF_048590205.1_ASM4859020v1_genomic.fasta.gz | Escherichia coli | Escherichia | coli 
 
+Next, select
+
+![Upload](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-upload-data.png)
+
 #### Running hARMinizor
 
 The WDL from the [git](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Workflows/CAMRA_AMR_WF.wdl) is in dockstore. It can be found by searching WDLs for CAMRA and selecting CAMRA-AMR_Detection-WDL:
 
 ![Dockstore-search](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-dockstore-search.png)
 
-You should then upload the WDL from dockstore to Terra:
+You should then upload the WDL from dockstore to Terra by selecting Terra on the left in the red box:
 
 ![Dockstore-search](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-dockstore-wdl.png)
 
-The WDL is then in Terra Workflows: 
+The WDL is then in Terra Workflows (as shown in the red box): 
 
 ![Workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-workflows.png)
 
-It can be selected and run using the variables in the table:
+It can be selected and run using the variables in the table using the this.* to select variables in the :
 
 ![Run_Wdl](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-run-wdl-variables.png)
 
@@ -87,8 +92,45 @@ Example using the full [AMR workflow](h)
 
 > java -jar cromwell-90.jar run WORKFLOW.wdl -i harm-SAMN45204645.json
 
+#### Docker Run
+
+To run the HAMRinization Docker, you need to run all the other AMRs and then run the Harmonizor. Thus, we recommend running cromwell which will automatically run all the additional AMR programs. 
+
+The help give the files needed. The <bi> hamronize_output_file </bi> is the output from the the summerize command.
+ 
+***
+docker run -v ~/Documents/AMR_Test/:/seq/ thclarke/harmonization python3 /opt/AMR_Term_Consolidation/AMR_Term_Consolidation.py -h
+usage: AMR_Term_Consolidation.py [-h]
+                                 hamronize_output_file ontology_file
+                                 assembly_file database_prot_homolog_file
+                                 database_prot_variant_file
+                                 database_nucl_homolog_file
+                                 database_nucl_variant_file
+
+Process AMR term consolidation.
+
+positional arguments:
+  hamronize_output_file
+                        Path to the hamronize output file
+  ontology_file         Path to the ontology file
+  assembly_file         Path to the assembly FASTA file
+  database_prot_homolog_file
+                        Path to protein homolog BLAST database
+  database_prot_variant_file
+                        Path to protein variant BLAST database
+  database_nucl_homolog_file
+                        Path to nucleotide homolog BLAST database
+  database_nucl_variant_file
+                        Path to nucleotide variant BLAST database
+
+options:
+  -h, --help            show this help message and exit
+***
+
+This will print out the output to the 
+
 ### Output
-The results are two files: HARMONIZED_TERMS.tsv and CONSOLIDATED_TERMS.tsv
+The results are two files: HARMONIZED_TERMS.tsv and CONSOLIDATED_TERMS.tsv that can be compared to the files in the example file
 #### CONSOLIDATED_TERMS.tsv
 
  The CONSOLATED terms are in tabular format, with each gene locus as a row. This file is a summary of the Harmonized file. The columns of the table have information showing:
