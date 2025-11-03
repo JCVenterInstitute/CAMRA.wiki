@@ -19,7 +19,7 @@ This example shows both local and Terra based runs using the example sequence an
 
 "docker pull thclarke/harmonization:latest"
 
-HAMRinization can be run both on Terra, which means that there will be
+HAMRinization can be run both on Terra, using the workflow [below](#Terra.bio) or locally using Cromwell. In both cases, we recommend troubleshooting using the input files provided and compare the output provided.
 
 ## Usage
 ### Terra.bio
@@ -28,21 +28,17 @@ Below is the workflow to analyze the example data on Terra from loading the data
 
 #### Setup
 
-First, to run sign in or sign-up for terra, click on the bars in the top left, and then select the sign-in (red box)
+First, to run sign in or sign-up for Terra.bio, click on the bars in the top left, and then select the sign-in (red box)
 ![Signup](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-signup.png)
 
 Select Project and workspace, and you are ready to upload the metadata and assembly information.
 
 #### Upload data
-First upload the test [assembly](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) and then the metadata in table (see below). Select t
-
-You can create a new table with the data (below):
+First upload the test [assembly](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) and then the metadata in table (see below). Select the load tsv button (red box) to upload the tab separated file  with the data (below):
 
 entity:test_id | Assembly | Organism | Genus | Species
 -- | -- | -- | -- | --
 SAMN45204645 | GCF_048590205.1_ASM4859020v1_genomic.fasta.gz | Escherichia coli | Escherichia | coli 
-
-Next, select
 
 ![Upload](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-upload-data.png)
 
@@ -68,9 +64,10 @@ Multiple AMR programs will be run and then combined using the hARmonizer. The re
 
 ### Local Run 
 - uses [Docker](https://www.docker.com/products/docker-desktop/) as a container for the different AMR programs. Docker is required to run on
-- can use [Cromwell](https://github.com/broadinstitute/cromwell/releases/tag/91)  from the Broad Institute as a wrapper to run the hAMRinzator, and the 
+- can use [Cromwell](https://github.com/broadinstitute/cromwell/releases/tag/91) from the Broad Institute as a wrapper to run the hAMRinzator.
+- uses the WDL workflow available in this github
 
-A description using example [input data](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial) including a cAMRAh fasta assembly and a JSON file.
+A description using example [input data](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial) including a cAMRAh fasta assembly and a JSON file both are which are used to the crom
 
 #### Cromwell Run
 
@@ -87,8 +84,8 @@ Example using the full [AMR workflow](h)
 	B.  ARO database (https://card.mcmaster.ca/download/5/ontology-v4.0.1.tar.bz2)	
 	- aro.obo
  - Download the [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and [FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) files from the git
-    - edit the JSON to add your BV-BRC username and password
- - Run Cromwell using the workflow from Git and the example json file
+    - edit the JSON to add your BV-BRC username and password and  the location of the example files and the CARD downloads listed above.
+ - Run Cromwell using the workflow from Git and the example json file. 
 
 > java -jar cromwell-90.jar run WORKFLOW.wdl -i harm-SAMN45204645.json
 
@@ -127,7 +124,7 @@ options:
   -h, --help            show this help message and exit
 ***
 
-This will print out the output to the 
+This will print out the output to the <bi> hamronize_output_file</bi>.
 
 ### Output
 The results are two files: HARMONIZED_TERMS.tsv and CONSOLIDATED_TERMS.tsv that can be compared to the files in the example file
@@ -137,8 +134,8 @@ The results are two files: HARMONIZED_TERMS.tsv and CONSOLIDATED_TERMS.tsv that 
 
  - each genomic locus including the starting base pair and the stopping  base pair and  the contig from which it derives (columns 1-3). 
   - The evidence for the locus being AMR, including whether from one or multiple files (column 4), the number of matches (column 5), and the matches with a matching or similar name (column 6)
-   - The results from blastx match to the locus including the percent identity of the match (column 7), the gene name from the match (column 8), where the match decerives from (column 9), and the reference number of the match (column 10). In cases where the match was to the CARD db, an Antibiotic Restiance (ARO) term is given.
-   - Additional CARD information when the locus maps to a CARD gene, including the type of resistance given by the gene (column 11), fuller information on the definiation (column 12), any parental ARO terms (column 13), and any homologous terms (column 15).
+   - The results from blastx match to the locus including the percent identity of the match (column 7), the gene name from the match (column 8), where the match derives from (column 9), and the reference number of the match (column 10). In cases where the match was to the CARD database, an Antibiotic Resistance (ARO) term is given.
+   - Additional CARD information when the locus maps to a CARD gene, including the type of resistance given by the gene (column 11), fuller information on the definition (column 12), any parental ARO terms (column 13), and any homologous terms (column 15).
 
 | start | stop  | contig               | match_type    | hits | agreeing_hits | pident | gene_name               | database | ref_accession            | name_space            | definition                                                                                                                                                                                                                                                                                                                                                                                        |
 |-------|-------|----------------------|---------------|------|---------------|--------|-------------------------|----------|--------------------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -153,7 +150,16 @@ The results are two files: HARMONIZED_TERMS.tsv and CONSOLIDATED_TERMS.tsv that 
 
  The HARMONIZED terms are in tabular format, with each gene locus from each AMR program as a row. Thus is is possible for a locus to be represented multiple times. The columns of the table have information showing:
 
- - each genomic locus including the starting base pair and the stopping  base pair and  the contig from which it derives (columns 10-12). These are all collected as a loci group (column 1) which form the rows in the CONSOLODATED_TERMS.tsv
-  - The evidence for the locus being AMR, including whether the program from which it was found and match in an array format (column 2), the gene name from the match (column 3) and the percent match (co
-   - The results from blastx match to the locus including the percent identity of the match (column 7), the gene name from the match (column 8), where the match decerives from (column 9), and the reference number of the match (column 10). In cases where the match was to the CARD db, an Antibiotic Restiance (ARO) term is given.
-   - Additional CARD information when the locus maps to a CARD gene, including the type of resistance given by the gene (column 11), fuller information on the definiation (column 12), any parental ARO terms (column 13), and any homologous terms (column 15).
+  - The evidence for the locus being AMR, inlcuding the group that the match is part of (column 1) where overlapping matches are clustered together; the program from which it was found and match in an array format (column 2), the gene name from the match (column 3, the percent match (column 4), and the reference of the match (column 5).
+
+   - The results from CARD db blastx match to the locus including the type of match (blastx if the gene is a nucleotide sequence, and blastp if it is a protein), the percent identity of the match (column 7), the  ARO term from the match (column 8), and the present id of the match (column 9)
+   - Finally, there is additional information about the genomic context of the match, including the start of the match (column 10), the end of the match (column 11) and the contig where the match derives from (column 12)
+
+loci_groups | permutations | gene_symbol | sequence_identity | reference_accession | card_match_type | card_match_name | card_match_id | pident | input_gene_start | input_gene_stop | input_sequence_id
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+0 | ('abricate', 'argannot') | (AGly)aadA1-pm | 99.49 | JQ690540:7968-8798 | card_blastx_homolog | Detection_Model:Protein | ARO:3004089 | 100 | 1 | 778 | NZ_JBMAZT010000086.1
+1 | ('abricate', 'argannot') | (AGly)sat-2A | 100 | X51546:518-1042 | card_blastp_homolog | Detection_Model:Protein | ARO:3002895 | 100 | 69 | 593 | NZ_JBMAZT010000041.1
+2 | ('abricate', 'argannot') | (AGly)strA | 99.88 | AB366441:22458-23261 | card_blastp_homolog | Detection_Model:Protein | ARO:3002639 | 100 | 2243 | 3046 | NZ_JBMAZT010000046.1
+3 | ('abricate', 'argannot') | (AGly)strB | 100 | FJ474091:264-1100 | card_blastp_homolog | Detection_Model:Protein | ARO:3002660 | 100 | 3046 | 3882 | NZ_JBMAZT010000046.1
+4 | ('abricate', 'argannot') | (Bla)AmpC1_Ecoli | 98.16 | FN649414:2765051-2766355 |   |   | 85554 | 86858 | NZ_JBMAZT010000005.1
+
