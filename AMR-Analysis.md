@@ -63,7 +63,7 @@ It can be selected and run using the variables in the table using the this.* to 
 Multiple AMR programs will be run and then combined using the hARmonizer. The results are in the table and can be downloaded. These results can be compared to the final files in the git] including [HARMONIZED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/HARMONIZED_TERMS.tsv) and [CONSOLIDATED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/CONSOLIDATED_TERMS.tsv)
 
 ### Local Run 
-- uses [Docker](https://www.docker.com/products/docker-desktop/) as a container for the different AMR programs. Docker is required to run on
+- uses [Docker](https://www.docker.com/products/docker-desktop/) as a container for the different AMR programs. The Docker program is required to run on Cromwell as well.
 - can use [Cromwell](https://github.com/broadinstitute/cromwell/releases/tag/91) from the Broad Institute as a wrapper to run the hAMRinzator.
 - uses the WDL workflow available in this github
 
@@ -104,24 +104,6 @@ usage: AMR_Term_Consolidation.py [-h]
                                  database_nucl_homolog_file
                                  database_nucl_variant_file
 
-Process AMR term consolidation.
-
-positional arguments:
-  hamronize_output_file
-                        Path to the hamronize output file
-  ontology_file         Path to the ontology file
-  assembly_file         Path to the assembly FASTA file
-  database_prot_homolog_file
-                        Path to protein homolog BLAST database
-  database_prot_variant_file
-                        Path to protein variant BLAST database
-  database_nucl_homolog_file
-                        Path to nucleotide homolog BLAST database
-  database_nucl_variant_file
-                        Path to nucleotide variant BLAST database
-
-options:
-  -h, --help            show this help message and exit
 ***
 
 This will print out the output to the <bi> hamronize_output_file</bi>.
