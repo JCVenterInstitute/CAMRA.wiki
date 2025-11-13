@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img height="175" src="Images/camra-blue-logo.png">
+  <img height="175" src="https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-blue-logo.png">
 </p>
 
 # Example Usage of the hAMRinization pipeline 
