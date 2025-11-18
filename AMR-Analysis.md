@@ -71,7 +71,7 @@ A description using example [input data](https://github.com/JCVenterInstitute/CA
 
 #### Cromwell Run
 
-Example using the full [AMR workflow](h)
+An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Workflows/CAMRA_AMR_WF.wdl):
  - Download the latest [cromwell jar file](https://github.com/broadinstitute/cromwell/releases/tag/91))
  - Set up a directory to run crowmell
  - Download the CARD databases and unzip the files using bunzip2:
