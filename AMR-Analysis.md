@@ -56,7 +56,7 @@ The WDL is then in Terra Workflows (as shown in the red box):
 
 ![Workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-workflows.png)
 
-It can be selected and run using the variables in the table using the this.* to select variables in the :
+It can be selected and submitted using the variables in the table using the the variables in [sample JSON]((https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json). to select variables in the :
 
 ![Run_Wdl](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-run-wdl-variables.png)
 
