@@ -65,9 +65,9 @@ Multiple AMR programs will be run and then combined using the hARmonizer. The re
 ### Local Run 
 - uses [Docker](https://www.docker.com/products/docker-desktop/) as a container for the different AMR programs. The Docker program is required to run on Cromwell as well.
 - can use [Cromwell](https://github.com/broadinstitute/cromwell/releases/tag/91) from the Broad Institute as a wrapper to run the hAMRinzator.
-- uses the WDL workflow available in this github
+- uses the [WDL workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Workflows/CAMRA_AMR_WF.wdl) available in this git.
 
-A description using example [input data](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial) including a cAMRAh fasta assembly and a JSON file both are which are used to the crom
+A description using example [input data](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial) including a cAMRAh fasta assembly and a JSON file both are which are used in the cromwell run
 
 #### Cromwell Run
 
