@@ -101,7 +101,8 @@ An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CA
 
 	B.  ARO database (https://card.mcmaster.ca/download/5/ontology-v4.0.1.tar.bz2)	
 	- aro.obo
-  Once the two databases are downloaded and unzipped, the resulting directory will look like [this:](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-card-database-downloads.png)
+
+  Once the two databases are downloaded and unzipped, the resulting directory will look like this: ![card_databases](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-card-database-downloads.png)
 
  - Download the input files
    -  [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and 
