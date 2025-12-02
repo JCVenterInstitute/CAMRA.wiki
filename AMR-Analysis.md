@@ -73,7 +73,7 @@ A description using example [input data](https://github.com/JCVenterInstitute/CA
 
 An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Workflows/CAMRA_AMR_WF.wdl):
  - Download the latest [cromwell jar file](https://github.com/broadinstitute/cromwell/releases/tag/91))
- - Set up a directory to run crowmell
+ - Create a directory to store the cromwell output. The output will be stored in: <DIR>/cromwell-executions/<TASK_NAME> where <DIR> is the cromwell output 
  - Download the CARD databases and unzip the files using bunzip2:
 	 A. Homolog and Variance data (https://card.mcmaster.ca/download/6/prevalence-v4.0.2.tar.bz2)
 	 - nucleotide_fasta_protein_variant_model_variants.fasta
@@ -84,10 +84,10 @@ An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CA
 	B.  ARO database (https://card.mcmaster.ca/download/5/ontology-v4.0.1.tar.bz2)	
 	- aro.obo
  - Download the [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and [FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) files from the git
-    - edit the JSON to add your BV-BRC username and password and  the location of the example files and the CARD downloads listed above.
- - Run Cromwell using the workflow from Git and the example json file. 
+    - edit the JSON to add your BV-BRC username and password and the location of the example files and the CARD downloads listed above.
+ - Set the current directory to the output directory and run Cromwell using the workflow from Git and the example json file. 
 
-> java -jar cromwell-90.jar run WORKFLOW.wdl -i harm-SAMN45204645.json
+> cd <DIR> && java -jar cromwell-90.jar run WORKFLOW.wdl -i harm-SAMN45204645.json
 
 #### Docker Run
 
