@@ -73,7 +73,7 @@ A description using example [input data](https://github.com/JCVenterInstitute/CA
 
 An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Workflows/CAMRA_AMR_WF.wdl):
  - Download the latest [cromwell jar file](https://github.com/broadinstitute/cromwell/releases/tag/91))
- - Create a directory to store the cromwell output. The output will be stored in: <DIR>/cromwell-executions/<TASK_NAME> where <DIR> is the cromwell output 
+ - Create a directory to store the cromwell output. The output will be stored in: <bi>DIR</bi>/cromwell-executions/<bi>TASK_NAME</bi> where <DIR> is the cromwell output 
  - Download the CARD databases and unzip the files using bunzip2:
 	 A. Homolog and Variance data (https://card.mcmaster.ca/download/6/prevalence-v4.0.2.tar.bz2)
 	 - nucleotide_fasta_protein_variant_model_variants.fasta
