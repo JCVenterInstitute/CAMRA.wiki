@@ -9,22 +9,22 @@
 
 ## Table of Contents
 1. [Introduction](#introduction)
-    1. [About the Examples](#About_the_Examples)
+    1. [About the Examples](#About-the-Examples)
 1. [Usage](#usage)
-    1. [Terra.bio](#Terra.bio)
+    1. [Terra.bio](#Terrabio)
         1. [Setup](#Setup)
-        1. [Upload data](#Upload_data)
-        1. [Running hARMinizor](#Running_hARMinizor)
-        1. [Output Files](#Output_Files)
-    1. [Local Run](#Local_Run)
-        1. [Cromwell Run](#Cromwell_Run)
-            1. [Input files](#Input_files)
+        1. [Upload data](#upload-data)
+        1. [Running hARMinizor](#running-harminizor)
+        1. [Output Files](#output-files)
+    1. [Local Run](#local-run)
+        1. [Cromwell Run](#Cromwell-Run)
+            1. [Input files](#Input-files)
                  1. [FASTA](#FASTA)
                  1. [JSON](#JSON) 
         1. [Docker Run](#Docker_Run)
     1. [Output](#Output)
-        1. [CONSOLIDATED_TERMS.tsv](#CONSOLIDATED_TERMS.tsv)
-        1. [HARMONIZED_TERMS.tsv](#HARMONIZED_TERMS.tsv)
+        1. [CONSOLIDATED_TERMS.tsv](#CONSOLIDATED_TERMStsv)
+        1. [HARMONIZED_TERMS.tsv](#HARMONIZED_TERMStsv)
 
 ## Introduction
 
