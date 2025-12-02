@@ -19,8 +19,8 @@
     1. [Local Run](#local-run)
         1. [Cromwell Run](#Cromwell-Run)
             1. [Input files](#Input-files)
+                 1. [JSON](#JSON)
                  1. [FASTA](#FASTA)
-                 1. [JSON](#JSON) 
         1. [Docker Run](#Docker_Run)
     1. [Output](#Output)
         1. [CONSOLIDATED_TERMS.tsv](#CONSOLIDATED_TERMStsv)
@@ -105,8 +105,8 @@ An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CA
   Once the two databases are downloaded and unzipped, the resulting directory will look like this: ![card_databases](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-card-database-downloads.png)
 
  - Download the input files
-   -  [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and 
-   -  [FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) files from the git
+   -  <a id="JSON">[JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json)</a> and 
+   -  <a id="FASTA">[FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz)</a> files from the git
     - edit the JSON to add your BV-BRC username and password and the location of the example files and the CARD downloads listed above.
  - Set the current directory to the Cromwell output directory and run Cromwell using the workflow from Git and the example json file. 
 
@@ -116,7 +116,7 @@ An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CA
 
 To run the HAMRinization Docker, you need to run all the other AMRs and then run the Harmonizor. Thus, we recommend running cromwell which will automatically run all the additional AMR programs. 
 
-The help give the files needed. The <bi> hamronize_output_file </bi> is the output from the the summerize command.
+The Harmonizor help gives the files needed. The <bi> hamronize_output_file </bi> is the output from the the summerize command.
  
 ***
 docker run -v ~/Documents/AMR_Test/:/seq/ thclarke/harmonization python3 /opt/AMR_Term_Consolidation/AMR_Term_Consolidation.py -h
@@ -135,7 +135,7 @@ This will print out the output to the <bi> hamronize_output_file</bi>.
 The results are two files: HARMONIZED_TERMS.tsv and CONSOLIDATED_TERMS.tsv that can be compared to the files in the example file
 #### CONSOLIDATED_TERMS.tsv
 
- The CONSOLATED terms are in tabular format, with each gene locus as a row. This file is a summary of the Harmonized file. The columns of the table have information showing:
+ The CONSOLIDATED terms are in tabular format, with each gene locus as a row. This file is a summary of the Harmonized file. The columns of the table have information showing:
 
  - each genomic locus including the starting base pair and the stopping  base pair and  the contig from which it derives (columns 1-3). 
   - The evidence for the locus being AMR, including whether from one or multiple files (column 4), the number of matches (column 5), and the matches with a matching or similar name (column 6)
