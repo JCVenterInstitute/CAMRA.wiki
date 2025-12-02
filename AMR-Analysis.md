@@ -8,10 +8,21 @@
 
 
 ## Table of Contents
-- [Introduction](#introduction)
-- [Usage](#usage)
-- [License](#license)
-
+1. [Introduction](#introduction)
+  1. [About the Examples]
+1. [Usage](#usage)
+  1. Terra.bio
+    1. Setup
+    1. Upload data
+    1. Running hARMinizor
+    1. Output Files
+  1. Local Run
+    1. Cromwell Run
+      1. input files
+        1. FASTA
+        1. JSON
+    1. Docker Run
+1. [License](#license)
 ## Introduction
 
 ### About the Examples
@@ -60,7 +71,11 @@ It can be selected and submitted using the variables in the table using the the 
 
 ![Run_Wdl](https://github.com/JCVenterInstitute/CAMRA/blob/tclarke/examples/Images/camra-terra-run-wdl-variables.png)
 
-Multiple AMR programs will be run and then combined using the hARmonizer. The results are in the table and can be downloaded. These results can be compared to the final files in the git] including [HARMONIZED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/HARMONIZED_TERMS.tsv) and [CONSOLIDATED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/CONSOLIDATED_TERMS.tsv)
+#### Output Files
+
+Multiple AMR programs will be run and then combined using the hARmonizer. The results are in the table and can be downloaded. These results can be compared to the final files in the git] including 
+* [HARMONIZED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/HARMONIZED_TERM.tsv) 
+* [CONSOLIDATED_TERMS.tsv](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/CONSOLIDATED_TERMS.tsv)
 
 ### Local Run 
 - uses [Docker](https://www.docker.com/products/docker-desktop/) as a container for the different AMR programs. The Docker program is required to run on Cromwell as well.
@@ -83,7 +98,9 @@ An example using the full [AMR workflow](https://github.com/JCVenterInstitute/CA
 
 	B.  ARO database (https://card.mcmaster.ca/download/5/ontology-v4.0.1.tar.bz2)	
 	- aro.obo
- - Download the [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and [FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) files from the git
+ - Download the input files
+   -  [JSON](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/harm-SAMN45204645.json) and 
+   -  [FASTA](https://github.com/JCVenterInstitute/CAMRA/tree/tclarke/examples/examples/Initial/GCF_048590205.1_ASM4859020v1_genomic.fna.gz) files from the git
     - edit the JSON to add your BV-BRC username and password and the location of the example files and the CARD downloads listed above.
  - Set the current directory to the Cromwell output directory and run Cromwell using the workflow from Git and the example json file. 
 
