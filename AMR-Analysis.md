@@ -33,9 +33,16 @@ This example shows both local and Terra based runs using the example sequence an
 
 "docker pull thclarke/harmonization:latest"
 
-HAMRinization can be run both on Terra, using the workflow [below](#Terra.bio) or locally using Cromwell. In both cases, we recommend troubleshooting using the input files provided and compare the output provided.
+HAMRinization can be run both on Terra, using the workflow [below](#Terra.bio) or locally using Cromwell. In both cases, we recommend troubleshooting using the input files provided and compare the output provided. 
 
 ## Usage
+
+The AMR analysis has multiple steps. Each step is run by the WDL in the correct order, so only the WDL will need to be run. 
+  - Multiple AMR programs are run, and the output are further harmonizer to put in a consistent format  
+  - The resulting harmonized outputs from the programs are compared and a single output file is generated showing:
+     - the location of the AMR genes
+     - the evidence for the AMR genes
+
 ### Terra.bio
 
 Below is the workflow to analyze the example data on Terra from loading the data and metadata to running the complete AMR analysis. 
